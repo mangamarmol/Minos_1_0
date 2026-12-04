@@ -1,0 +1,62 @@
+# Normalize line endings: text files are stored with LF in the repository
+* text=auto eol=lf
+
+# Shell scripts and Maven Wrapper: always LF (they must run on Linux/Docker)
+*.sh        text eol=lf
+mvnw        text eol=lf
+gradlew     text eol=lf
+Dockerfile  text eol=lf
+*.dockerfile text eol=lf
+
+# Windows scripts: always CRLF
+*.cmd       text eol=crlf
+*.bat       text eol=crlf
+*.ps1       text eol=crlf
+
+# Source code and configuration
+*.java      text diff=java
+*.kt        text
+*.xml       text
+*.properties text
+*.yml       text
+*.yaml      text
+*.sql       text
+*.js        text
+*.jsx       text
+*.ts        text
+*.tsx       text
+*.json      text
+*.css       text
+*.scss      text
+*.html      text diff=html
+*.md        text diff=markdown
+*.env       text
+
+# Lockfiles: no diff noise, no merges
+package-lock.json  text -diff merge=binary linguist-generated
+yarn.lock          text -diff merge=binary linguist-generated
+pnpm-lock.yaml     text -diff merge=binary linguist-generated
+
+# Binaries
+*.jar       binary
+*.war       binary
+*.class     binary
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.ico       binary
+*.webp      binary
+*.pdf       binary
+*.woff      binary
+*.woff2     binary
+*.ttf       binary
+*.eot       binary
+*.otf       binary
+*.zip       binary
+*.gz        binary
+docs/ROADMAP.md merge=roadkeep
+docs/CHANGELOG.md merge=roadkeep
+docs/IMPROVEMENTS.md merge=roadkeep
+docs/STRATEGY.md merge=roadkeep
+docs/DEFERRED.md merge=roadkeep
